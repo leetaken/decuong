@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tin học Review AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f3f8fc;--card:#fff;--tx:#12263a;--mu:#586d80;--b:#d3e0ec;--bl:#1566c0;--gr:#1e9a52;--sf:#e6f1fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1a27;--card:#14263a;--tx:#e6eef6;--mu:#91a7bb;--b:#27415b;--bl:#5ba3f2;--gr:#4cc680;--sf:#1a3452;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1a27;--card:#14263a;--tx:#e6eef6;--mu:#91a7bb;--b:#27415b;--bl:#5ba3f2;--gr:#4cc680;--sf:#1a3452;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+header{background:var(--gr);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.92}
+main{max-width:1000px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--b);border-radius:10px;padding:14px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mu);font-weight:600}
+input,select,textarea{width:100%;padding:8px;border:1px solid var(--b);border-radius:7px;background:var(--bg);color:var(--tx);font:inherit}
+button{border:0;border-radius:8px;padding:9px 14px;font:600 14px inherit;font-family:inherit;cursor:pointer;margin:4px 4px 0 0;background:var(--sf);color:var(--bl)}
+button.p{background:var(--gr);color:#fff}button:disabled{opacity:.5}
+.tp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;margin-top:6px}.tp label{display:flex;gap:6px;align-items:center;font-weight:400;color:var(--tx);font-size:14px}.tp input{width:auto}
+.bar{height:8px;background:var(--sf);border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--gr);transition:width .3s}
+.msg{font-size:13px;color:var(--mu);margin-top:6px}.ok{color:var(--gr)}.er{color:#d33}
+.paper{background:#fff;color:#000;padding:18px;border:1px solid var(--b);font:13pt/1.45 "Times New Roman",serif;border-radius:6px;overflow-x:auto;min-height:120px}
+.paper table{border-collapse:collapse;width:100%}.paper td,.paper th{border:1px solid #888;padding:4px 6px;vertical-align:top}.paper th{background:#e3eefa}
+.paper h2{font-size:15pt;margin:14px 0 6px}.paper h3{font-size:13.5pt;margin:10px 0 4px}.paper p{margin:3px 0}.paper .ln{border-bottom:1px dotted #555;height:22px}
+@media print{header,.card,.noprint{display:none!important}main{padding:0}.paper{border:0;padding:0}@page{size:A4;margin:2cm 1.5cm 2cm 2.5cm}}
+</style></head><body>
+<header><h1>TIN HỌC REVIEW AI</h1><p>Tạo đề cương ôn tập Tin học lớp 3–9 · GDPT 2018</p></header>
+<main>
+<div class="card"><div class="g">
+<div><label>Trường</label><input id="tr" placeholder="Tên trường"></div>
+<div><label>Năm học</label><input id="nh" value="2026–2027"></div>
+<div><label>Lớp</label><select id="lop"></select></div>
+<div><label>Bộ sách</label><select id="sach"><option>Kết nối tri thức với cuộc sống<option>Chân trời sáng tạo<option>Cánh Diều</select></div>
+<div><label>Học kỳ</label><select id="hk"><option>Học kỳ I<option>Học kỳ II<option>Cả năm</select></div>
+<div><label>Loại ôn tập</label><select id="lt"><option>Ôn tập giữa kỳ<option selected>Ôn tập cuối kỳ<option>Ôn tập kiểm tra thường xuyên<option>Ôn tập theo từng bài<option>Ôn tập theo từng chủ đề</select></div>
+<div><label>Đối tượng</label><select id="dt"><option>Toàn bộ học sinh trong lớp<option>Học sinh yếu<option>Học sinh trung bình<option>Học sinh khá<option>Học sinh giỏi</select></div>
+<div><label>Phiên bản</label><select id="pb"><option value="cb">Cơ bản (yếu, trung bình)<option value="tc" selected>Tiêu chuẩn (trung bình, khá)<option value="nc">Nâng cao (khá, giỏi)</select></div>
+<div><label>Thời gian kiểm tra dự kiến (phút)</label><input id="tg" type="number" value="45"></div>
+</div>
+<label style="margin-top:10px">Phạm vi: chọn bài/chủ đề đã học (không chọn = tất cả)</label><div id="tp" class="tp"></div>
+<label style="margin-top:10px">Phạm vi nhập thủ công (từ bài/tuần nào đến bài/tuần nào, tên bài…)</label><input id="pv" placeholder="Ví dụ: Bài 1 đến Bài 8, tuần 1–9">
+<label style="margin-top:10px">Tài liệu đã học: dán nội dung SGK, giáo án, đề cương cũ… hoặc tải tệp .txt/.md/.csv (AI chỉ dựa vào đây và phạm vi đã chọn)</label>
+<textarea id="tl" rows="4"></textarea><input type="file" id="tf" accept=".txt,.md,.csv" style="margin-top:6px"></div>
+<div class="card"><button class="p" id="go">Tạo đề cương bằng AI</button><button id="mk">Tạo đề kiểm tra thử (từ đề cương)</button><button id="sv">Lưu đề cương</button><button id="ld">Mở bản đã lưu</button>
+<div class="bar"><i id="pg"></i></div><div class="msg" id="st">Sẵn sàng.</div></div>
+<div class="card" id="ck" hidden></div>
+<div class="card"><div class="g"><div><label>Xem</label><select id="vm">
+<option value="hs">Đề cương cho học sinh (không đáp án)<option value="gv">Đề cương cho giáo viên (có đáp án)<option value="de">Đề kiểm tra thử (học sinh)<option value="dg">Đề kiểm tra thử + đáp án, hướng dẫn chấm<option value="p1">Phiếu điền khuyết<option value="p2">Phiếu trắc nghiệm<option value="p3">Phiếu nối kiến thức<option value="p4">Phiếu đúng sai<option value="p5">Phiếu thực hành<option value="p6">Phiếu tổng hợp kiến thức</select></div></div>
+<button class="p" id="dw">Tải bản đang xem (Word)</button><button id="dall">Tải trọn bộ (Word)</button><button id="dx">Tải bộ câu hỏi (Excel/CSV)</button>
+<div class="msg">Bấm vào nội dung bên dưới để chỉnh sửa trực tiếp; bản tải về lấy đúng nội dung bạn đã sửa. In PDF: dùng Export → PDF của trang. Đề cương do AI tạo, chưa phải tài liệu được phê duyệt chính thức; hãy xem và chỉnh sửa trước khi phát hành.</div></div>
+<div class="paper" id="vw" contenteditable="true">Chưa có đề cương.</div>
+</main>
+<script>
+const CUR={3:["Làm quen với máy tính","Thông tin và xử lý thông tin","Sử dụng chuột và bàn phím","Tổ chức thông tin trong máy tính","Phần mềm học tập","Internet và tìm kiếm cơ bản"],
+4:["Phần cứng và phần mềm","Gõ bàn phím","Tìm kiếm thông tin","Đạo đức và an toàn trên Internet","Soạn thảo văn bản","Trình bày thông tin","Giải quyết nhiệm vụ bằng công cụ số"],
+5:["Vai trò của máy tính","Tìm kiếm và trao đổi thông tin","Bản quyền và sử dụng thông tin","Soạn thảo văn bản","Định dạng văn bản và hình ảnh","Thiết kế bài trình chiếu","Lập trình trực quan"],
+6:["Thông tin và dữ liệu","Biểu diễn thông tin","Mạng máy tính","Internet","Tìm kiếm thông tin","An toàn thông tin","Sơ đồ tư duy","Soạn thảo văn bản","Thuật toán và lập trình trực quan"],
+7:["Thiết bị vào và thiết bị ra","Phần mềm máy tính","Mạng xã hội","Văn hóa ứng xử trên Internet","Bảng tính điện tử","Phần mềm trình chiếu","Thuật toán và lập trình"],
+8:["Lịch sử phát triển máy tính","Thông tin trong môi trường số","Đạo đức và pháp luật","Bảng tính điện tử","Biểu đồ","Phần mềm soạn thảo văn bản","Thuật toán và lập trình"],
+9:["Vai trò của máy tính trong đời sống","Thông tin và giải quyết vấn đề","Đánh giá chất lượng thông tin","An toàn và pháp luật trong môi trường số","Ứng dụng tin học","Bài toán và thuật toán","Lập trình","Hướng nghiệp với tin học"]};
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const A=a=>Array.isArray(a)?a:[],L="ABCD";
+let D=null;// {cfg,topics:[],mock}
+$("lop").innerHTML=[3,4,5,6,7,8,9].map(l=>`<option>${l}`).join("");$("lop").value="9";
+const rt=()=>$("tp").innerHTML=CUR[$("lop").value].map(t=>`<label><input type="checkbox" value="${esc(t)}">${esc(t)}</label>`).join("");$("lop").onchange=rt;rt();
+const sel=()=>{const c=[...document.querySelectorAll("#tp input:checked")].map(x=>x.value);return c.length?c:CUR[$("lop").value]};
+$("tf").onchange=async e=>{const f=e.target.files[0];if(f)$("tl").value=(await f.text()).slice(0,8000)};
+function prog(p,t){$("pg").style.width=p+"%";$("st").textContent=t}
+const cfg=()=>({tr:$("tr").value||"TRƯỜNG ...",nh:$("nh").value,lop:$("lop").value,sach:$("sach").value,hk:$("hk").value,lt:$("lt").value,dt:$("dt").value,pb:$("pb").value,tg:$("tg").value,pv:$("pv").value});
+const PBN={cb:"CƠ BẢN",tc:"TIÊU CHUẨN",nc:"NÂNG CAO"};
+const style=c=>({cb:"Bản CƠ BẢN: tập trung kiến thức trọng tâm, câu hỏi đơn giản (chủ yếu nhận biết, thông hiểu), có gợi ý, ví dụ mẫu, hướng dẫn từng bước.",tc:"Bản TIÊU CHUẨN: đầy đủ kiến thức, câu hỏi nhận biết, thông hiểu, vận dụng, có bài thực hành.",nc:"Bản NÂNG CAO: thêm câu vận dụng cao, tư duy logic, lập trình, tình huống thực tế."}[c.pb])+" "+(+c.lop<=5?"Lớp 3–5: ngôn ngữ rất đơn giản, câu ngắn, tình huống gần gũi, chú trọng kỹ năng sử dụng máy tính.":+c.lop<=7?"Lớp 6–7: tăng câu hỏi hiểu bản chất, tình huống thực tế, an toàn Internet, tư duy logic.":"Lớp 8–9: tăng tư duy phân tích, thuật toán, phân tích chương trình, bài tập lập trình, giải quyết vấn đề.");
+const ctx=c=>`Môn Tin học lớp ${c.lop}, Chương trình GDPT 2018, bộ sách "${c.sach}", ${c.hk}, ${c.lt}, đối tượng: ${c.dt}. ${c.pv?"Phạm vi nhập tay: "+c.pv+". ":""}${$("tl").value?"Chỉ dựa trên tài liệu giáo viên cung cấp và không đưa kiến thức chưa học:\n"+$("tl").value.slice(0,3500)+"\n":"Không có tài liệu: chỉ dùng kiến thức đúng chương trình lớp này, không suy diễn thêm."}\n${style(c)}`;
+$("go").onclick=async()=>{
+ const sm=await claude.use("sample");if(!sm){prog(0,"AI không dùng được trong khung nhìn này. Hãy mở trang trong claude.ai.");return}
+ const c=cfg(),ts=sel(),b=$("go");b.disabled=true;D={cfg:c,topics:[],mock:null};
+ for(let i=0;i<ts.length;i++){prog(i/ts.length*100,`Đang soạn "${ts[i]}" (${i+1}/${ts.length})...`);
+  const pr=`Bạn là giáo viên Tin học Việt Nam hơn 20 năm kinh nghiệm. ${ctx(c)}
+Soạn nội dung ôn tập cho chủ đề/bài: "${ts[i]}". Giải thích đơn giản, chính xác. Chỉ trả về JSON đúng dạng:
+{"bai":"tên bài","kt":"nội dung kiến thức","kn":["khái niệm quan trọng"],"gn":["ghi nhớ"],"tt":["thao tác cần biết"],"vd":"ví dụ minh họa","loi":["lỗi học sinh thường mắc"],"trongtam":"kiến thức trọng tâm (1 câu)","nho":"nội dung cần ghi nhớ (1 câu)","luuy":["khái niệm dễ nhầm / thao tác dễ sai / nội dung cần học thuộc / kỹ năng cần luyện"],
+"tn":[{"q":"","o":["A","B","C","D"],"a":0-3,"gt":"vì sao đúng và vì sao các phương án khác sai"}] (4 câu),
+"ds":[{"q":"nhận định","a":true|false,"gt":""}] (4 câu),
+"dk":[{"q":"câu có chỗ trống ......","a":"từ cần điền"}] (4 câu),
+"tl":[{"q":"","da":"đáp án và hướng dẫn từng bước","d":"thang điểm"}] (2 câu),
+"th":[{"yc":"yêu cầu sản phẩm","buoc":["các bước"],"tc":"tiêu chí và thang điểm"}] (1 bài, theo phần mềm HS đã học)}`;
+  try{const r=await sm.json(pr,{modelTier:"default"});r.bai=r.bai||ts[i];D.topics.push(r)}catch(e){prog(i/ts.length*100,`Lỗi ở "${ts[i]}": ${e.message||e.code}`);if(e.code=="not_granted"||e.code=="rate_limited")break}}
+ b.disabled=false;if(!D.topics.length){prog(0,"Chưa tạo được nội dung.");return}
+ save();check();show();prog(100,`Đã tạo ${D.topics.length} bài/chủ đề. Hãy xem và chỉnh sửa trước khi phát hành.`)};
+$("mk").onclick=async()=>{if(!D){prog(0,"Hãy tạo đề cương trước.");return}const sm=await claude.use("sample");if(!sm)return;$("mk").disabled=true;prog(50,"Đang tạo đề kiểm tra thử...");
+ const c=D.cfg,pr=`${ctx(c)}\nChỉ dùng các bài sau: ${D.topics.map(t=>t.bai).join("; ")}. Tạo đề kiểm tra thử ${c.tg} phút, tổng điểm đúng 10. Câu mới, không chép nguyên câu ôn tập. JSON:
+{"tn":[{"q":"","o":["A","B","C","D"],"a":0-3,"d":0.25,"gt":""}],"ds":[{"q":"","a":true,"d":0.25,"gt":""}],"sa":[{"q":"","da":"","d":0.5}],"tl":[{"q":"","da":"hướng dẫn chấm chi tiết từng ý","d":1}],"th":[{"yc":"","tc":"tiêu chí, thang điểm","d":1}]}
+(th chỉ khi phù hợp; tổng d của tất cả câu = 10)`;
+ try{D.mock=await sm.json(pr,{modelTier:"default"});save();check();$("vm").value="dg";show();prog(100,"Đã tạo đề kiểm tra thử.")}catch(e){prog(0,"Lỗi: "+(e.message||e.code))}$("mk").disabled=false};
+function mockSum(){const m=D?.mock;return m?[...A(m.tn),...A(m.ds),...A(m.sa),...A(m.tl),...A(m.th)].reduce((s,q)=>s+(+q.d||0),0):0}
+function check(){const r=[],ts=D.topics,qs=ts.flatMap(t=>A(t.tn).map(q=>q.q));
+ const bad=ts.flatMap(t=>A(t.tn)).filter(q=>!(Array.isArray(q.o)&&q.o.length==4&&q.a>=0&&q.a<=3)).length,dup=qs.length-new Set(qs.map(s=>String(s).trim())).size;
+ r.push([bad==0,bad?`${bad} câu trắc nghiệm sai cấu trúc 4 phương án/đáp án`:"Mọi câu trắc nghiệm có 4 phương án và 1 đáp án hợp lệ"]);r.push([dup==0,dup?`${dup} câu trắc nghiệm trùng lặp`:"Không có câu trắc nghiệm trùng"]);
+ r.push([ts.every(t=>t.trongtam&&t.nho),"Mỗi bài đều có kiến thức trọng tâm và nội dung ghi nhớ"]);
+ if(D.mock){const s=Math.round(mockSum()*100)/100;r.push([Math.abs(s-10)<.01,`Tổng điểm đề thử: ${s}${Math.abs(s-10)<.01?"":" (cần bằng 10, hãy sửa thang điểm)"}`])}
+ r.push([null,`Lớp ${D.cfg.lop}, ${esc(D.cfg.sach)}, ${esc(D.cfg.hk)}: do AI sinh theo lựa chọn của bạn; giáo viên cần đối chiếu SGK, đáp án và phạm vi bài học.`]);
+ $("ck").hidden=false;$("ck").innerHTML="<b>Kiểm định tự động</b><ul>"+r.map(x=>`<li class="${x[0]===null?"":x[0]?"ok":"er"}">${x[1]}</li>`).join("")+"</ul>"}
+// ---- render
+const li=a=>A(a).length?"<ul>"+A(a).map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>":"";
+const hd=(c,t)=>`<table style="border:0"><tr><td style="border:0;width:45%;text-align:center">${esc(c.tr.toUpperCase())}<br><b>MÔN TIN HỌC ${esc(c.lop)}</b></td><td style="border:0;text-align:center"><b>${t}</b><br>${esc(c.hk)} · Năm học ${esc(c.nh)}<br>Phiên bản ${PBN[c.pb]}</td></tr></table><p>Họ và tên: ................................................ Lớp: ........</p>`;
+function opts(q,gv){return A(q.o).map((o,i)=>`<p style="margin-left:22px${gv&&i==q.a?";font-weight:bold":""}">${L[i]}. ${esc(o)}</p>`).join("")}
+function outline(gv){const c=D.cfg,T=D.topics;let h=hd(c,"ĐỀ CƯƠNG ÔN TẬP"+(gv?" (BẢN GIÁO VIÊN)":""));
+ h+=`<h2>PHẦN 1. THÔNG TIN CHUNG</h2><p>Trường: ${esc(c.tr)} · Môn: Tin học · Lớp ${esc(c.lop)} · ${esc(c.hk)} · Năm học ${esc(c.nh)}</p><p>Phạm vi ôn tập: ${esc(c.pv||T.map(t=>t.bai).join("; "))}</p><p>Thời gian kiểm tra dự kiến: ${esc(c.tg)} phút</p>`;
+ h+=`<h2>PHẦN 2. HỆ THỐNG KIẾN THỨC TRỌNG TÂM</h2>`+T.map(t=>`<h3>${esc(t.bai)}</h3><p><b>Nội dung kiến thức:</b> ${esc(t.kt)}</p><p><b>Khái niệm quan trọng:</b></p>${li(t.kn)}<p><b>Ghi nhớ:</b></p>${li(t.gn)}<p><b>Các thao tác cần biết:</b></p>${li(t.tt)}<p><b>Ví dụ minh họa:</b> ${esc(t.vd)}</p><p><b>Lỗi thường mắc:</b></p>${li(t.loi)}`).join("");
+ h+=`<h2>PHẦN 3. BẢNG TỔNG HỢP KIẾN THỨC</h2><table><tr><th>STT</th><th>Bài học</th><th>Kiến thức trọng tâm</th><th>Nội dung cần ghi nhớ</th></tr>${T.map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t.bai)}</td><td>${esc(t.trongtam)}</td><td>${esc(t.nho)}</td></tr>`).join("")}</table>`;
+ h+=`<h2>PHẦN 4. CÂU HỎI ÔN TẬP</h2>`;let n=0;
+ h+=`<h3>A. Trắc nghiệm</h3>`+T.flatMap(t=>A(t.tn)).map(q=>`<p><b>Câu ${++n}.</b> ${esc(q.q)}</p>${opts(q,gv)}`).join("");
+ n=0;h+=`<h3>B. Đúng / Sai</h3>`+T.flatMap(t=>A(t.ds)).map(q=>`<p><b>Câu ${++n}.</b> ${esc(q.q)} (Đúng / Sai)</p>`).join("");
+ n=0;h+=`<h3>C. Điền khuyết</h3>`+T.flatMap(t=>A(t.dk)).map(q=>`<p><b>Câu ${++n}.</b> ${esc(q.q)}</p>`).join("");
+ n=0;h+=`<h3>D. Tự luận</h3>`+T.flatMap(t=>A(t.tl)).map(q=>`<p><b>Câu ${++n}.</b> ${esc(q.q)}</p>`).join("");
+ n=0;h+=`<h3>E. Thực hành</h3>`+T.flatMap(t=>A(t.th)).map(q=>`<p><b>Bài ${++n}.</b> ${esc(q.yc)}</p>`).join("");
+ if(gv){h+=`<h2>PHẦN 5. ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI</h2>`;n=0;h+="<h3>A. Trắc nghiệm</h3>"+T.flatMap(t=>A(t.tn)).map(q=>`<p><b>Câu ${++n}: ${L[q.a]||"?"}.</b> ${esc(q.gt)}</p>`).join("");
+  n=0;h+="<h3>B. Đúng/Sai</h3>"+T.flatMap(t=>A(t.ds)).map(q=>`<p><b>Câu ${++n}: ${q.a?"Đúng":"Sai"}.</b> ${esc(q.gt)}</p>`).join("");
+  n=0;h+="<h3>C. Điền khuyết</h3>"+T.flatMap(t=>A(t.dk)).map(q=>`<p><b>Câu ${++n}:</b> ${esc(q.a)}</p>`).join("");
+  n=0;h+="<h3>D. Tự luận</h3>"+T.flatMap(t=>A(t.tl)).map(q=>`<p><b>Câu ${++n}</b> (${esc(q.d)}): ${esc(q.da)}</p>`).join("");
+  n=0;h+="<h3>E. Thực hành</h3>"+T.flatMap(t=>A(t.th)).map(q=>`<p><b>Bài ${++n}.</b> Các bước: ${A(q.buoc).map((b,i)=>`(${i+1}) ${esc(b)}`).join(" ")}<br>Tiêu chí, thang điểm: ${esc(q.tc)}</p>`).join("")}
+ h+=`<h2>PHẦN 6. NHỮNG KIẾN THỨC CẦN ĐẶC BIỆT LƯU Ý</h2>`+T.map(t=>`<p><b>${esc(t.bai)}</b></p>${li(t.luuy)}`).join("");
+ return h+`<h2>PHẦN 7. ĐỀ KIỂM TRA THỬ</h2><p>${D.mock?"Xem mục \"Đề kiểm tra thử\" trong danh sách Xem.":"Chưa tạo. Bấm \"Tạo đề kiểm tra thử\"."}</p>`}
+function mock(gv){const m=D.mock;if(!m)return"<p>Chưa có đề kiểm tra thử. Bấm \"Tạo đề kiểm tra thử\".</p>";let n=0,h=hd(D.cfg,"ĐỀ KIỂM TRA THỬ")+`<p>Thời gian: ${esc(D.cfg.tg)} phút · Tổng điểm: 10</p>`;
+ const sec=(t,a,f)=>A(a).length?`<h3>${t}</h3>`+A(a).map(q=>`<p><b>Câu ${++n}.</b> (${q.d} điểm) ${f(q)}</p>`).join(""):"";
+ h+=sec("Phần I. Trắc nghiệm",m.tn,q=>esc(q.q)+opts(q,gv)+(gv?`<br><i>Đáp án: ${L[q.a]}. ${esc(q.gt)}</i>`:""));
+ h+=sec("Phần II. Đúng/Sai",m.ds,q=>esc(q.q)+(gv?` <i>Đáp án: ${q.a?"Đúng":"Sai"}. ${esc(q.gt)}</i>`:" (Đúng / Sai)"));
+ h+=sec("Phần III. Trả lời ngắn",m.sa,q=>esc(q.q)+(gv?` <i>Đáp án: ${esc(q.da)}</i>`:""));
+ h+=sec("Phần IV. Tự luận",m.tl,q=>esc(q.q)+(gv?`<br><i>Hướng dẫn chấm: ${esc(q.da)}</i>`:""));
+ h+=sec("Phần V. Thực hành",m.th,q=>esc(q.yc)+(gv?`<br><i>Tiêu chí, thang điểm: ${esc(q.tc)}</i>`:""));
+ return h+(gv?`<p><b>Tổng điểm: ${Math.round(mockSum()*100)/100}</b></p>`:"")}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function sheet(k){const c=D.cfg,T=D.topics;let n=0;const T0={p1:"PHIẾU ĐIỀN KHUYẾT",p2:"PHIẾU TRẮC NGHIỆM",p3:"PHIẾU NỐI KIẾN THỨC",p4:"PHIẾU ĐÚNG SAI",p5:"PHIẾU THỰC HÀNH",p6:"PHIẾU TỔNG HỢP KIẾN THỨC"}[k];let h=hd(c,T0);
+ if(k=="p1")h+=T.flatMap(t=>A(t.dk)).map(q=>`<p><b>Câu ${++n}.</b> ${esc(q.q)}</p>`).join("");
+ if(k=="p2")h+=T.flatMap(t=>A(t.tn)).map(q=>`<p><b>Câu ${++n}.</b> ${esc(q.q)}</p>${opts(q,false)}<p>Đáp án em chọn: ......</p>`).join("");
+ if(k=="p3"){const R=shuf(T.map((t,i)=>[i,t.nho]));h+=`<p>Nối ô bên trái với ô bên phải cho đúng (ghi cặp, ví dụ 1–c).</p><table><tr><th>Kiến thức trọng tâm</th><th>Nội dung ghi nhớ</th></tr>${T.map((t,i)=>`<tr><td>${i+1}. ${esc(t.trongtam)}</td><td>${"abcdefghij"[i]}. ${esc(R[i][1])}</td></tr>`).join("")}</table><p>Bài làm: ..................................................</p>`;D._key=T.map((t,i)=>`${i+1}–${"abcdefghij"[R.findIndex(r=>r[0]==i)]}`).join(", ");h+=`<p class="noprint"><i>Đáp án giáo viên: ${esc(D._key)}</i></p>`}
+ if(k=="p4")h+=`<table><tr><th>Câu</th><th>Nhận định</th><th>Đúng</th><th>Sai</th><th>Giải thích</th></tr>${T.flatMap(t=>A(t.ds)).map(q=>`<tr><td>${++n}</td><td>${esc(q.q)}</td><td>☐</td><td>☐</td><td></td></tr>`).join("")}</table>`;
+ if(k=="p5")h+=T.flatMap(t=>A(t.th)).map(q=>`<p><b>Bài ${++n}.</b> ${esc(q.yc)}</p><p>Các bước em đã làm:</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><p>Tự đánh giá: ☐ Đạt ☐ Chưa đạt</p>`).join("");
+ if(k=="p6")h+=`<table><tr><th>STT</th><th>Bài học</th><th>Kiến thức trọng tâm</th><th>Em ghi nhớ (điền)</th></tr>${T.map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t.bai)}</td><td>${esc(t.trongtam)}</td><td style="height:48px"></td></tr>`).join("")}</table>`;
+ return h}
+function render(m){if(!D)return"<p>Chưa có đề cương.</p>";return m=="hs"?outline(false):m=="gv"?outline(true):m=="de"?mock(false):m=="dg"?mock(true):sheet(m)}
+function show(){$("vw").innerHTML=render($("vm").value)}$("vm").onchange=show;
+// ---- lưu, tải
+function save(){try{localStorage.setItem("tinhoc-review",JSON.stringify(D))}catch(e){}}
+$("sv").onclick=()=>{if(!D)return;save();prog(100,"Đã lưu đề cương trong trình duyệt này.")};
+$("ld").onclick=()=>{try{const d=JSON.parse(localStorage.getItem("tinhoc-review")||"null");if(!d){prog(0,"Chưa có bản đã lưu.");return}D=d;check();show();prog(100,"Đã mở bản đã lưu.")}catch(e){prog(0,"Không mở được bản đã lưu.")}};
+async function dl(name,data){try{const d=await claude.use("downloads");if(!d){alert("Trình duyệt này không hỗ trợ tải tệp.");return}await d.save({filename:name,data})}catch(e){if(e.code!="declined")alert("Không tải được: "+(e.message||e.code))}}
+const wrap=b=>`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:21cm 29.7cm;margin:2cm 1.5cm 2cm 2.5cm}body{font-family:"Times New Roman";font-size:13pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #444;padding:3px}</style></head><body>${b}</body></html>`;
+$("dw").onclick=()=>D&&dl(({hs:"De-cuong-hoc-sinh",gv:"De-cuong-giao-vien",de:"De-kiem-tra-thu",dg:"De-kiem-tra-thu-dap-an"}[$("vm").value]||"Phieu-hoc-tap")+".html",wrap($("vw").innerHTML));
+$("dall").onclick=()=>{if(!D)return;const br='<br clear=all style="page-break-before:always">',k=["hs","gv",...(D.mock?["de","dg"]:[]),"p1","p2","p3","p4","p5","p6"];dl("Tron-bo-on-tap.html",wrap(k.map(render).join(br)))};
+const csv=r=>"\ufeff"+r.map(x=>x.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(";")).join("\n");
+$("dx").onclick=()=>{if(!D)return;const r=[["Bài","Dạng","Câu hỏi","A","B","C","D","Đáp án","Giải thích"]];D.topics.forEach(t=>{A(t.tn).forEach(q=>r.push([t.bai,"Trắc nghiệm",q.q,...A(q.o),L[q.a],q.gt]));A(t.ds).forEach(q=>r.push([t.bai,"Đúng/Sai",q.q,"","","","",q.a?"Đúng":"Sai",q.gt]));A(t.dk).forEach(q=>r.push([t.bai,"Điền khuyết",q.q,"","","","",q.a,""]));A(t.tl).forEach(q=>r.push([t.bai,"Tự luận",q.q,"","","","",q.da,q.d]));A(t.th).forEach(q=>r.push([t.bai,"Thực hành",q.yc,"","","","",A(q.buoc).join(" | "),q.tc]))});dl("Bo-cau-hoi.csv",csv(r))};
+</script></body></html>
